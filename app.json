@@ -1,0 +1,266 @@
+{
+  "project": {
+    "name": "SGAIR-08 — Sistema de Gestión de Activos de Información y Riesgos",
+    "case": "DCV Registros S.A. (caso académico)",
+    "course": "TI3062 — Evaluación 4 — Lista 08",
+    "owner": "Equipo de proyecto",
+    "objective": "Diseñar, implementar y documentar una solución para gestionar activos de información, riesgos, controles e incidentes de seguridad, incorporando control de acceso por roles, auditoría y una infraestructura segmentada en AWS.",
+    "scope": "La solución operativa SGAIR-08 se encuentra desplegada en AWS sobre WEB-08 (Ubuntu, Apache y PHP) y BD-08 (MySQL en subred privada). La infraestructura utiliza VPC-08 10.8.0.0/16, subred pública 10.8.1.0/24 y subred privada 10.8.2.0/24. El servidor web accede a MySQL por la IP privada 10.8.2.87. La aplicación contempla dashboard, activos, riesgos, controles, incidentes, usuarios, auditoría e informes PDF. El portal Cloudflare es una herramienta separada para documentar planificación, requerimientos, riesgos, controles, pruebas y evidencias; no reemplaza la aplicación PHP.",
+    "publicUrl": "https://ti3062-08.eduardo-castillo36.workers.dev"
+  },
+  "governance": {
+    "roles": "Administrador: administración de usuarios y acceso completo a los módulos. Seguridad: gestión de activos, riesgos, controles e incidentes, además de consulta de auditoría e informes. Auditor: acceso de consulta a los módulos operativos, auditoría e informes; sin permisos de modificación. Las restricciones se aplican en el servidor mediante comprobaciones de sesión y permisos, además de ocultar las acciones no autorizadas en la interfaz.",
+    "policies": "Autenticación obligatoria para acceder a los módulos. Contraseñas almacenadas mediante hash bcrypt (password_hash/password_verify), no en texto plano. Regeneración del identificador de sesión al iniciar sesión. Cookies de sesión con HttpOnly y SameSite=Lax; Secure cuando se utiliza HTTPS. Principio de mínimo privilegio mediante permisos por rol. MySQL no debe exponerse públicamente y debe aceptar conexiones desde WEB-08 mediante el Security Group.",
+    "continuity": "La base de datos se aloja en una instancia EC2 privada BD-08 y la aplicación web en WEB-08. La salida de BD-08 se realiza mediante WEB-08 como instancia NAT. Se debe mantener un respaldo periódico de la base de datos y del código fuente fuera de las instancias, y probar su restauración antes de considerar validado el procedimiento. La evidencia de respaldos y restauración debe adjuntarse cuando se ejecute la prueba.",
+    "residual": "Pendiente formalizar y adjuntar evidencia de respaldos y restauración, completar pruebas de edición/eliminación reflejadas en auditoría, verificar la publicación con el tipo de servicio y URL exactos exigidos por la pauta (Pages frente al Worker actualmente publicado), y revisar la gestión de secretos del repositorio. El portal de planificación conserva datos en el almacenamiento local del navegador; se debe exportar periódicamente el JSON para evitar pérdida de información."
+  },
+  "requirements": [
+    [
+      "REQ-01",
+      "Autenticación de usuarios mediante correo y contraseña",
+      "Funcional",
+      "Implementado y probado"
+    ],
+    [
+      "REQ-02",
+      "Almacenar contraseñas mediante hash seguro y verificar con password_verify",
+      "Seguridad",
+      "Implementado; bcrypt verificado"
+    ],
+    [
+      "REQ-03",
+      "Administrar permisos diferenciados para Administrador, Seguridad y Auditor",
+      "Seguridad",
+      "Implementado; matriz aplicada"
+    ],
+    [
+      "REQ-04",
+      "Restringir el acceso directo a módulos cuando no existe sesión autenticada",
+      "Seguridad",
+      "Implementado y probado; redirige al login"
+    ],
+    [
+      "REQ-05",
+      "Gestionar activos de información",
+      "Funcional",
+      "Implementado"
+    ],
+    [
+      "REQ-06",
+      "Registrar y gestionar riesgos asociados a los activos",
+      "Funcional",
+      "Implementado"
+    ],
+    [
+      "REQ-07",
+      "Gestionar controles de seguridad",
+      "Funcional",
+      "Implementado"
+    ],
+    [
+      "REQ-08",
+      "Registrar y gestionar incidentes de seguridad",
+      "Funcional",
+      "Implementado"
+    ],
+    [
+      "REQ-09",
+      "Administrar usuarios y roles",
+      "Funcional",
+      "Implementado; exclusivo Administrador"
+    ],
+    [
+      "REQ-10",
+      "Registrar eventos de inicio y cierre de sesión en auditoría",
+      "Auditoría",
+      "Implementado y probado"
+    ],
+    [
+      "REQ-11",
+      "Generar informes PDF desde la aplicación operativa",
+      "Funcional",
+      "Implementado; generación previa comprobada"
+    ],
+    [
+      "REQ-12",
+      "Mantener MySQL en subred privada y permitir acceso desde WEB-08",
+      "Infraestructura",
+      "Implementado y comprobado mediante Security Group y escucha privada"
+    ]
+  ],
+  "risks": [
+    [
+      "R-01",
+      "Acceso no autorizado a la base de datos desde Internet",
+      "Media",
+      "Alto",
+      "Mantener MySQL en BD-08 con escucha en 10.8.2.87 y regla TCP 3306 cuyo origen sea SG-WEB-08; no habilitar 0.0.0.0/0.",
+      "Mitigado; regla revisada"
+    ],
+    [
+      "R-02",
+      "Acceso no autorizado a módulos por URL directa",
+      "Media",
+      "Alto",
+      "Exigir sesión y permiso en el servidor para cada módulo y operación; validar respuesta sin sesión.",
+      "Mitigado; redirección al login comprobada"
+    ],
+    [
+      "R-03",
+      "Asignación incorrecta de privilegios a usuarios",
+      "Media",
+      "Alto",
+      "Aplicar matriz de permisos por rol y validar las operaciones desde cuentas de prueba.",
+      "Mitigado parcialmente; revisión visual y de acceso realizada"
+    ],
+    [
+      "R-04",
+      "Pérdida de información por ausencia de respaldos verificables",
+      "Media",
+      "Alto",
+      "Definir frecuencia de respaldo, almacenar copias fuera de las instancias y probar restauración.",
+      "Pendiente de evidencia"
+    ],
+    [
+      "R-05",
+      "Exposición de credenciales o secretos en repositorio público",
+      "Media",
+      "Alto",
+      "Retirar secretos del código, rotar credenciales expuestas, utilizar variables de entorno y revisar el historial del repositorio.",
+      "Pendiente de revisión final"
+    ]
+  ],
+  "controls": [
+    [
+      "AC-2",
+      "Gestión de cuentas: cuentas individuales para Administrador, Seguridad y Auditor; cuentas de prueba creadas para los roles.",
+      "Implementado",
+      "Usuarios y roles registrados en la aplicación"
+    ],
+    [
+      "AC-3",
+      "Aplicación del control de acceso: comprobación de permisos en servidor por módulo y acción.",
+      "Implementado",
+      "includes/auth.php y pruebas de acceso"
+    ],
+    [
+      "AC-6",
+      "Mínimo privilegio: Auditor solo consulta; Seguridad no administra usuarios; Administrador administra usuarios.",
+      "Implementado",
+      "Matriz de permisos y visibilidad de acciones"
+    ],
+    [
+      "IA-2",
+      "Identificación y autenticación: inicio de sesión con correo y contraseña y verificación de hash.",
+      "Implementado",
+      "Inicio de sesión probado con cuentas de los tres roles"
+    ],
+    [
+      "IA-5",
+      "Gestión de autenticadores: contraseñas almacenadas con bcrypt y requisito mínimo de longitud aplicado en creación/restablecimiento.",
+      "Implementado",
+      "Hashes bcrypt de 60 caracteres observados en tabla usuarios"
+    ],
+    [
+      "AU-2",
+      "Eventos auditables: registro de LOGIN, LOGOUT y acciones de creación observadas.",
+      "Implementado parcialmente",
+      "Registros visibles en tabla auditoria; faltan pruebas de UPDATE y DELETE"
+    ],
+    [
+      "AU-3",
+      "Contenido de registros: auditoría almacena usuario, acción, módulo, descripción y fecha.",
+      "Implementado",
+      "Estructura de tabla auditoria revisada"
+    ],
+    [
+      "AU-12",
+      "Generación de registros: eventos de autenticación se registran desde la aplicación.",
+      "Implementado parcialmente",
+      "LOGIN y LOGOUT comprobados; validar cobertura de todas las operaciones"
+    ],
+    [
+      "SC-7",
+      "Protección de límites: separación entre subred pública y privada y reglas de Security Group.",
+      "Implementado",
+      "SG-BD-08 permite SSH y MySQL desde SG-WEB-08"
+    ],
+    [
+      "SC-8",
+      "Protección de comunicaciones: acceso a MySQL por red privada entre WEB-08 y BD-08.",
+      "Implementado para tráfico interno",
+      "MySQL escucha en 10.8.2.87:3306"
+    ],
+    [
+      "CM-6",
+      "Configuración segura: MySQL vinculado a IP privada; UFW está inactivo y el filtrado se realiza con Security Groups.",
+      "Implementado parcialmente",
+      "Salida ss -tulnp y reglas SG-BD-08 revisadas"
+    ],
+    [
+      "CP-9",
+      "Respaldo de información: mantener copias recuperables de la base de datos.",
+      "Pendiente de evidencia",
+      "Adjuntar respaldo y prueba de restauración cuando se ejecute"
+    ]
+  ],
+  "tests": [
+    [
+      "T-01",
+      "Acceder directamente a /modules/activos/ en una ventana sin sesión",
+      "Redirección a login.php sin mostrar datos",
+      "El navegador redirigió al login.",
+      "Aprobada"
+    ],
+    [
+      "T-02",
+      "Iniciar sesión con las cuentas Administrador, Auditor y Seguridad",
+      "Autenticación correcta y registro de LOGIN/LOGOUT",
+      "Se observaron inicios y cierres de sesión de los tres usuarios en auditoría.",
+      "Aprobada"
+    ],
+    [
+      "T-03",
+      "Revisar hashes de contraseñas en la tabla usuarios",
+      "Hash bcrypt, sin contraseña en texto plano",
+      "Se observaron hashes con prefijo $2y$10$ y longitud de 60 caracteres.",
+      "Aprobada"
+    ],
+    [
+      "T-04",
+      "Comprobar interfaz según rol",
+      "Administrador ve Usuarios; Seguridad y Auditor no tienen acceso a Usuarios; Auditor no ve acciones CRUD",
+      "Se confirmó la interfaz de Administrador y se revisaron las restricciones de menú/acciones para los otros roles.",
+      "Parcial; falta prueba funcional completa de cada operación"
+    ],
+    [
+      "T-05",
+      "Comprobar dirección de escucha de MySQL en BD-08",
+      "MySQL escucha en la IP privada 10.8.2.87:3306, no en 0.0.0.0",
+      "ss mostró 10.8.2.87:3306 y 127.0.0.1:33060.",
+      "Aprobada"
+    ],
+    [
+      "T-06",
+      "Revisar reglas de entrada de SG-BD-08",
+      "SSH 22 y MySQL 3306 permitidos desde SG-WEB-08",
+      "Se observaron dos reglas con origen correspondiente al Security Group de WEB-08.",
+      "Aprobada"
+    ],
+    [
+      "T-07",
+      "Revisar firewall UFW en BD-08",
+      "Identificar estado del firewall local",
+      "UFW aparece inactivo; el filtrado de entrada se realiza mediante Security Groups de AWS.",
+      "Informativa; no se modificó"
+    ],
+    [
+      "T-08",
+      "Generar informe PDF desde el portal de gestión Cloudflare",
+      "PDF descargable con los registros importados",
+      "Pendiente de ejecutar después de importar este JSON y revisar el documento.",
+      "Pendiente"
+    ]
+  ],
+  "evidences": []
+}
