@@ -1,0 +1,726 @@
+
+/* =====================================================
+   SGAIR-08
+   HOJA DE ESTILOS GENERAL
+   Sistema de Gestión de Activos de Información y Riesgos
+   ===================================================== */
+
+/* 1. VARIABLES Y CONFIGURACIÓN GENERAL */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --sidebar: #111827;
+    --background: #f4f6fa;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5eaf1;
+    --success: #16a34a;
+    --warning: #ea580c;
+    --danger: #dc2626;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =====================================================
+   2. ESTRUCTURA PRINCIPAL
+   ===================================================== */
+
+.layout {
+    display: grid;
+
+    grid-template-columns: 255px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =====================================================
+   3. MENÚ LATERAL
+   ===================================================== */
+
+.sidebar {
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    width: 255px;
+    min-height: 100vh;
+
+    background: var(--sidebar);
+    color: white;
+
+    padding: 25px 18px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 35px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    background: var(--primary);
+    border-radius: 12px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 17px;
+}
+
+.brand span {
+    display: block;
+    color: #9ca3af;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.menu-label {
+    color: #6b7280;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    margin: 15px 10px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #cbd5e1;
+
+    padding: 12px;
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu-item span {
+    font-size: 17px;
+    width: 20px;
+    text-align: center;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #263b62;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 18px 8px 0;
+    border-top: 1px solid #374151;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+/* =====================================================
+   4. ENCABEZADO SUPERIOR
+   ===================================================== */
+
+.topbar {
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    padding: 30px 38px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin-top: 7px;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.topbar-user strong,
+.topbar-user span {
+    display: block;
+}
+
+.topbar-user strong {
+    font-size: 12px;
+}
+
+.topbar-user span {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.user-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+
+    background: #dbeafe;
+    color: #1d4ed8;
+
+    display: grid;
+    place-items: center;
+
+    font-weight: bold;
+}
+
+/* =====================================================
+   5. CONTENIDO PRINCIPAL
+   ===================================================== */
+
+.main-content {
+    grid-column: 2;
+    grid-row: 2;
+
+    min-width: 0;
+    width: 100%;
+
+    padding: 25px 38px 30px;
+}
+
+/* =====================================================
+   6. PANEL DE BIENVENIDA
+   ===================================================== */
+
+.welcome {
+    background: linear-gradient(
+        110deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+
+    color: white;
+    padding: 30px;
+    border-radius: 13px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #bfdbfe;
+}
+
+.welcome h2 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #dbeafe;
+    line-height: 1.6;
+}
+
+.welcome-decoration {
+    font-size: 75px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.12);
+    padding-right: 20px;
+}
+
+/* =====================================================
+   7. ENCABEZADOS DE SECCIÓN
+   ===================================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.live-status {
+    font-size: 11px;
+    color: #475569;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    display: inline-block;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* =====================================================
+   8. TARJETAS DE INDICADORES
+   ===================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 20px;
+}
+
+.stat-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-top > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card > strong {
+    display: block;
+    font-size: 30px;
+    margin: 18px 0 7px;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* COLORES DE INDICADORES */
+
+.blue {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.orange {
+    color: #ea580c;
+    background: #ffedd5;
+}
+
+.green {
+    color: #16a34a;
+    background: #dcfce7;
+}
+
+.red {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+/* =====================================================
+   9. PANELES INFERIORES
+   ===================================================== */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.status-badge {
+    background: #dcfce7;
+    color: #15803d;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 10px;
+}
+
+/* =====================================================
+   10. INFORMACIÓN DEL SISTEMA
+   ===================================================== */
+
+.system-info {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.system-info div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.system-info span {
+    color: var(--muted);
+}
+
+.system-info strong {
+    font-weight: 600;
+}
+
+/* =====================================================
+   11. LISTADO DE MÓDULOS
+   ===================================================== */
+
+.module-list {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    font-size: 12px;
+}
+
+.module-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.module-point {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.blue-point {
+    background: #2563eb;
+}
+
+.orange-point {
+    background: #ea580c;
+}
+
+.green-point {
+    background: #16a34a;
+}
+
+.red-point {
+    background: #dc2626;
+}
+
+/* =====================================================
+   12. PIE DE PÁGINA
+   ===================================================== */
+
+.footer {
+    grid-column: 2;
+    grid-row: 3;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 0;
+    padding: 18px 38px;
+
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+
+    color: var(--muted);
+    font-size: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =====================================================
+   13. ADAPTACIÓN A PANTALLAS MEDIANAS
+   ===================================================== */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .footer {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+}
+
+/* =====================================================
+   14. ADAPTACIÓN A TABLETS Y MÓVILES
+   ===================================================== */
+
+@media (max-width: 750px) {
+
+    .layout {
+        grid-template-columns: 75px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0 0 30px;
+    }
+
+    .brand > div:last-child,
+    .menu-label {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 13px 5px;
+        font-size: 0;
+    }
+
+    .menu-item span {
+        font-size: 19px;
+    }
+
+    .sidebar-footer {
+        font-size: 0;
+    }
+
+    .topbar {
+        padding: 20px 15px 0;
+    }
+
+    .main-content {
+        padding: 20px 15px 25px;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+}
+
+/* =====================================================
+   15. ADAPTACIÓN A TELÉFONOS
+   ===================================================== */
+
+@media (max-width: 480px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar-user {
+        display: none;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .live-status {
+        font-size: 9px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =====================================================
+   ACCIONES UNIFICADAS SGAIR-08 - BOOTSTRAP ICONS
+   ===================================================== */
+.sgair-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.sgair-actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.sgair-action-button {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.sgair-action-button:hover {
+    transform: translateY(-1px);
+}
+
+.sgair-action-edit {
+    color: #2563eb;
+    background: #e8efff;
+}
+.sgair-action-edit:hover {
+    color: #1d4ed8;
+    background: #dbe7ff;
+}
+
+.sgair-action-delete,
+.sgair-action-disable {
+    color: #dc2626;
+    background: #fff1f2;
+}
+.sgair-action-delete:hover,
+.sgair-action-disable:hover {
+    color: #b91c1c;
+    background: #ffe4e6;
+}
+
+.sgair-action-enable {
+    color: #047857;
+    background: #ecfdf5;
+}
+.sgair-action-enable:hover {
+    color: #065f46;
+    background: #d1fae5;
+}
