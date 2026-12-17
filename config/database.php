@@ -1,9 +1,9 @@
 <?php
 
-$host = '127.0.0.1';
+$host = '10.8.2.87';
 $dbname = 'ti3062-08';
-$username = 'root';
-$password = '';
+$username = 'sgair_app';
+$password = '1235';
 
 try {
     $conexion = new PDO(
